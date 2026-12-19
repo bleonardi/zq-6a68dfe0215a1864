@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0e1116">
+<title>Strength</title>
+<style>
+:root{--bg:#0e1116;--s1:#171c24;--s2:#212a36;--bd:#364252;--tx:#f1f4f8;--mu:#a9b5c5;--ac:#4fd6a0;--acx:#04170f;--wa:#ffbe5c;--da:#ff8080;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+[data-theme=light]{--bg:#f3f5f8;--s1:#fff;--s2:#e8ecf1;--bd:#b9c4d1;--tx:#10151c;--mu:#445064;--ac:#0b7a54;--acx:#fff;--wa:#8a5200;--da:#b42323}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 var(--font)}
+#app{max-width:760px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top));display:flex;align-items:center;justify-content:space-between;min-height:56px}
+header.top h1{font-size:18px;margin:0}
+main{flex:1;padding:12px 14px 24px}
+.pad{height:calc(150px + env(safe-area-inset-bottom))}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;max-width:760px;margin:0 auto;background:var(--s1);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;min-height:60px;background:none;border:0;color:var(--mu);font:600 13px var(--font);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current=page]{color:var(--ac);box-shadow:inset 0 3px 0 var(--ac)}
+.restbar{position:fixed;left:0;right:0;bottom:calc(61px + env(safe-area-inset-bottom));z-index:7;max-width:760px;margin:0 auto;background:var(--ac);color:var(--acx);display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:14px 14px 0 0;opacity:0;pointer-events:none;min-height:56px;transition:opacity .15s}
+.restbar.on{opacity:1;pointer-events:auto}
+.restbar .rt{font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;min-width:74px}
+.restbar .rl{flex:1;font-size:13px;line-height:1.2}
+.restbar button{min-height:44px;min-width:56px;border-radius:10px;border:2px solid var(--acx);background:transparent;color:var(--acx);font:700 15px var(--font);cursor:pointer}
+.stack>*+*{margin-top:12px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:14px}
+.card h2{font-size:17px;margin:0 0 6px}
+.card h3{font-size:15px;margin:10px 0 4px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+p{margin:6px 0}
+.mu{color:var(--mu)}.sm{font-size:14px}.xs{font-size:12.5px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row.sp{justify-content:space-between}
+.grow{flex:1}
+.btn{min-height:56px;padding:0 18px;border-radius:14px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font:600 17px var(--font);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--ac);color:var(--acx);border-color:transparent}
+.btn.dng{color:var(--da);border-color:var(--da);background:transparent}
+.btn.ghost{background:transparent}
+.btn.s{min-height:46px;font-size:15px;padding:0 12px}
+.btn.sq{min-width:60px;padding:0;font-size:26px}
+.btn.blk{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--wa);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;min-height:24px;padding:0 9px;border-radius:99px;background:var(--s2);border:1px solid var(--bd);font-size:12.5px;font-weight:600;color:var(--tx)}
+.chip.ac{background:var(--ac);color:var(--acx);border-color:transparent}
+.chip.wa{border-color:var(--wa);color:var(--wa)}
+select,input[type=text],input[type=number],input[type=date],textarea{width:100%;min-height:52px;border-radius:12px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font:17px var(--font);padding:0 12px}
+textarea{padding:10px 12px;min-height:110px;font:13px ui-monospace,Menlo,Consolas,monospace}
+label.f{display:block;font-size:13px;font-weight:600;color:var(--mu);margin-bottom:3px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg .full{grid-column:1/-1}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper output{flex:1;text-align:center;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;min-width:56px}
+input[type=range]{width:100%;height:44px;accent-color:var(--ac)}
+.seg{display:flex;gap:4px;background:var(--s2);border-radius:12px;padding:3px;overflow-x:auto}
+.seg button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--mu);font:600 14px var(--font);white-space:nowrap;padding:0 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ac);color:var(--acx)}
+.bigtime{font-size:64px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;line-height:1.1;min-height:72px}
+.hlbl{text-align:center;color:var(--mu);min-height:22px}
+.prog{height:8px;border-radius:8px;background:var(--s2);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ac)}
+.sug{border-left:4px solid var(--ac);background:var(--s2);border-radius:10px;padding:10px 12px}
+.sug.dn{border-color:var(--wa)}
+.sug ul{margin:6px 0 0;padding-left:20px}
+.setrow{border:1px solid var(--bd);border-radius:12px;padding:10px;margin-top:8px}
+.setrow.done{background:var(--s2)}
+.setrow.cur{border-color:var(--ac);border-width:2px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 4px;text-align:left;border-bottom:1px solid var(--bd);vertical-align:top}
+th{color:var(--mu);font-size:12px;text-transform:uppercase}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+canvas{width:100%;height:220px;display:block;border-radius:10px;background:var(--s1)}
+.leg{display:flex;gap:14px;font-size:13px;margin-top:4px;flex-wrap:wrap}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.wk{display:block;width:100%;text-align:left;background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;color:var(--tx);font:15px var(--font);cursor:pointer;min-height:64px}
+.wk.cur{border-color:var(--ac);border-width:2px}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--s1);border:1px solid var(--bd);border-radius:18px 18px 0 0;padding:16px;width:100%;max-width:760px;max-height:85vh;overflow:auto}
+.sheet h2{margin:0 0 8px;font-size:19px}
+.btnrow{display:flex;gap:8px;margin-top:12px}.btnrow .btn{flex:1}
+.pick{display:block;width:100%;text-align:left;margin-top:6px;min-height:58px;padding:8px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--s2);color:var(--tx);font:600 16px var(--font);cursor:pointer}
+.pick small{display:block;font-weight:400;color:var(--mu)}
+.pick[disabled]{opacity:.5}
+#toast{position:fixed;left:0;right:0;top:calc(64px + env(safe-area-inset-top));z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#toast div{background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;max-width:90%}
+footer.foot{margin-top:18px;padding:12px;font-size:13px;color:var(--mu);text-align:center;border-top:1px solid var(--bd)}
+.ok{color:var(--ac)}.wa{color:var(--wa)}.da{color:var(--da)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.btn:active{transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top"><h1>Strength</h1><span id="wkchip" class="chip"></span></header>
+<main id="view" aria-live="polite"></main>
+<footer class="foot">Stop on sharp pain. This app is not medical advice; check with a clinician before starting or changing training. Load numbers are estimates.</footer>
+<div class="pad"></div>
+</div>
+<div class="restbar" id="rest" role="timer" aria-label="Rest timer"><span class="rt" id="restT">0:00</span><span class="rl" id="restL">Rest</span><button id="restM" aria-label="Subtract 15 seconds">-15</button><button id="restP" aria-label="Add 15 seconds">+15</button><button id="restS" aria-label="Skip rest">Skip</button></div>
+<nav class="tabs" id="nav" aria-label="Main"></nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* =====================================================================
+   Run + Strength. Single file, no dependencies, no network.
+   Section 1: CONFIG (edit phase rules here)
+   Section 2: exercise library
+   Section 3: pure logic (dates, rules, progression, paces, session build)
+   Section 4: state / storage        Section 5: UI
+   ===================================================================== */
+
+/* ---------- 1. CONFIG ---------- */
+const CONFIG = {
+  totalWeeks: 19,
+  startDate: '2026-12-23',
+  // Wed strength is by plan week. sets/rep apply to main lifts; rounds = circuit rounds.
+  phases: [
+    {id:'learn', name:'Learn form',   from:1,  to:4,  sets:2, rep:[10,12], rounds:2, rpe:'6-7', desc:'2 sets x 10-12, leave 3-4 reps in reserve. Learn the movements. Wk 4 is a cutback.'},
+    {id:'build', name:'Build',        from:5,  to:11, sets:3, rep:[8,10],  rounds:2, rpe:'7-8', desc:'3 sets x 8-10 (hit 8 first). Wk 8 is a cutback. Pogo hops unlock in wk 10.'},
+    {id:'heavy', name:'Heavier',      from:12, to:17, sets:3, rep:[6,8],   rounds:2, rpe:'7-8.5', desc:'3 sets x 6-8, heavier. Wk 12 and wk 15 are test weeks: legs light before the Saturday 5K.'},
+    {id:'taper', name:'Deload / race',from:18, to:19, sets:2, rep:[6,6],   rounds:2, rpe:'6', desc:'2 sets x 6 at ~70% weight. Wk 19 (race week): upper body and core only.'}
+  ],
+  // Per-week overrides. pct = fraction of normal working weight. tag drives labels + progression freeze.
+  weeks: {
+    4:  {tag:'cutback', label:'Cutback', pct:0.85, rpe:'6'},
+    8:  {tag:'cutback', label:'Cutback', pct:0.85, rpe:'6'},
+    12: {tag:'test',    label:'Test week', legSets:2, legRep:[6,6], legPct:0.75, rpe:'6 (legs)'},
+    15: {tag:'test',    label:'Test week', legSets:2, legRep:[6,6], legPct:0.75, rpe:'6 (legs)'},
+    18: {tag:'deload',  label:'Deload', pct:0.70, rpe:'6'},
+    19: {tag:'deload',  label:'Race week', pct:0.70, upperOnly:true, rpe:'6'}
+  },
+  // Exercise rotation for the main block (index = plan week - 1; falls through if gear is missing).
+  rotation: {
+    squatA:['goblet'],
+    squatB:['revlunge','stepup','bss','walklunge'],
+    hinge:['rdl','hipthrust','rdl','slrdl'],
+    pull:['row'],
+    push:['pushup','ohpress'],
+    calf:['calf','bentcalf','slcalf'],
+    tib:['tib']
+  },
+  circuit: {slots:['cHinge','cCore','cLat','cUp'], slotsUpper:['cCore','cLat','cUp','cUp'], plyo:[10,17]},
+  progression: {bigJump:0.20, overshoot:2, overrideMaxDrop:0.35},
+  // Saturday 5K dates, shown on the plan because they drive the light-leg and deload weeks
+  events: {1:'Calibration 5K', 12:'Test 5K #1', 15:'Test 5K #2', 19:'Goal 5K'}
+};
+
+/* ---------- 2. EXERCISE LIBRARY ---------- */
+// load: db2 = two dumbbells (weight is per hand), db1 = one dumbbell, kb = one dumbbell held kettlebell-style, bw = bodyweight
+// uni = per side/leg/arm; bil = bilateral lower-body lift (caps at top stop); timed+secs = hold (secs per side if uni)
+const LIB_ARR = [
+ // squat pattern
+ {id:'goblet',name:'Goblet squat',slot:'squat',region:'lower',load:'kb',bil:1,start:28,uniNext:['bss','revlunge'],subs:['revlunge','stepup'],harder:'pause 2 s at the bottom',cue:'Hold one dumbbell upright against your chest like a kettlebell. Sit down between your knees with your chest tall, then push the floor away to stand.'},
+ {id:'revlunge',name:'Reverse lunge',slot:'squat',region:'lower',load:'db2',uni:1,start:16,subs:['stepup','goblet'],cue:'Dumbbells at your sides. Step back and lower until the back knee hovers above the floor, then drive through the front heel to return. Reps are per leg.'},
+ {id:'walklunge',name:'Walking lunge',slot:'squat',region:'lower',load:'db2',uni:1,start:16,subs:['revlunge','stepup'],cue:'Take long, steady steps forward, dropping the back knee toward the floor each time with your torso tall. Count reps per leg. Needs a few metres of room.'},
+ {id:'bss',name:'Bulgarian split squat',slot:'squat',region:'lower',load:'db2',uni:1,needs:['bench'],start:16,subs:['revlunge','stepup'],cue:'Rear foot up on a bench or sturdy chair, front foot a long stride ahead. Lower straight down until the front thigh is near parallel, then stand. Reps per leg.'},
+ {id:'stepup',name:'Step-up',slot:'squat',region:'lower',load:'db2',uni:1,needs:['bench'],start:16,subs:['revlunge'],cue:'Plant your whole foot on a knee-height step or bench. Stand using only the top leg, then lower slowly without bouncing off the bottom foot. Reps per leg.'},
+ // hinge
+ {id:'rdl',name:'Romanian deadlift',slot:'hinge',region:'lower',load:'db2',bil:1,start:28,uniNext:['slrdl'],subs:['slrdl','bridge'],harder:'3 s lowering',cue:'Dumbbells at your thighs, soft knees. Push your hips straight back and slide the weights down your legs until the hamstrings stretch, then squeeze the glutes to stand.'},
+ {id:'slrdl',name:'Single-leg RDL',slot:'hinge',region:'lower',load:'db1',uni:1,start:16,subs:['rdl','slbridge'],cue:'Stand on one leg with a dumbbell in the opposite hand. Hinge at the hip while the back leg reaches behind like a seesaw, hips level. Stand by squeezing the glute. Reps per leg.'},
+ {id:'bridge',name:'Glute bridge',slot:'hinge',region:'lower',load:'db1',allowBW:1,bil:1,start:28,uniNext:['slbridge'],subs:['slbridge'],cue:'On your back, knees bent, dumbbell across the hips. Drive through your heels until shoulders, hips and knees line up, squeeze at the top, lower slowly.'},
+ {id:'slbridge',name:'Single-leg glute bridge',slot:'hinge',region:'lower',load:'db1',allowBW:1,uni:1,start:0,subs:['bridge'],cue:'One foot on the floor, the other knee pulled toward your chest. Lift the hips without arching your back and keep them level. Reps per leg.'},
+ {id:'hipthrust',name:'Hip thrust',slot:'hinge',region:'lower',load:'db1',bil:1,needs:['bench'],start:28,uniNext:['slbridge'],subs:['bridge','slbridge'],cue:'Upper back on a bench, dumbbell on the hips. Drive up until the torso is flat, chin tucked, pause and squeeze, then lower under control.'},
+ // pull / push
+ {id:'row',name:'Dumbbell row',slot:'pull',region:'upper',load:'db1',uni:1,dup:'row1',start:28,subs:['bentrow','onearmrow'],harder:'2 s pause at the top',cue:'One hand and knee on a bench, chair or sofa, back flat. Pull the dumbbell toward your hip leading with the elbow, pause, then lower fully. Reps per arm.'},
+ {id:'pushup',name:'Push-up',slot:'push',region:'upper',load:'bw',start:0,subs:['pupinc','ohpress'],harder:'feet elevated, or 3 s lowering',cue:'Hands under shoulders, body a straight line from head to heels. Lower your chest to the floor with elbows about 45 degrees from your sides, then press away.'},
+ {id:'pupinc',name:'Incline push-up',slot:'push',region:'upper',load:'bw',start:0,subs:['pushup'],cue:'Hands on a sturdy bench or counter, body straight. Lower your chest to the edge, then press back. An easier push-up.'},
+ {id:'ohpress',name:'Overhead press',slot:'push',region:'upper',load:'db2',start:16,subs:['pushup'],cue:'Dumbbells at shoulder height, ribs down, glutes tight. Press straight up until your biceps are by your ears, then lower under control without leaning back.'},
+ // runner extras (main block, 2 sets)
+ {id:'calf',name:'Standing calf raise',slot:'calf',region:'lower',load:'db2',bil:1,fixedRep:[12,15],rep:[12,15],setsCap:2,start:28,uniNext:['slcalf'],subs:['slcalf','bentcalf'],cue:'Dumbbells at your sides, balls of the feet on the floor or a stair edge. Rise as high as you can, pause 1 s, lower slowly. Knees straight.'},
+ {id:'slcalf',name:'Single-leg calf raise',slot:'calf',region:'lower',load:'db1',uni:1,fixedRep:[10,15],rep:[10,15],setsCap:2,start:16,subs:['calf'],cue:'Stand on one foot, fingertips on a wall for balance. Rise high, pause, lower slowly through a full stretch. Reps per leg, knee straight.'},
+ {id:'bentcalf',name:'Bent-knee calf raise',slot:'calf',region:'lower',load:'db1',fixedRep:[12,15],rep:[12,15],setsCap:2,start:28,subs:['calf'],cue:'Sit with a dumbbell across your thighs, feet flat. Rise onto your toes, pause, lower slowly. Bent knees shift the work to the deeper soleus calf muscle.'},
+ {id:'tib',name:'Tibialis raise (wall)',slot:'tib',region:'lower',load:'bw',fixedRep:[15,25],rep:[15,25],setsCap:2,start:0,needs:['wall'],harder:'2 s hold at the top',cue:'Back against a wall, feet about a foot out, heels on the floor. Pull your toes up toward your shins, pause, and lower slowly.'},
+ // circuit: hinge / power
+ {id:'swing1',name:'Single-arm dumbbell swing',slot:'cHinge',region:'lower',load:'kb',uni:1,start:28,reps:10,subs:['swing2','gm'],cue:'Hold one dumbbell by the end like a kettlebell. Hike it back between your legs, snap your hips forward so it floats to chest height, then let it fall. Reps per side.'},
+ {id:'swing2',name:'2-arm dumbbell swing',slot:'cHinge',region:'lower',load:'kb',start:40,reps:10,subs:['swing1','gm'],cue:'Both hands on one dumbbell. Hinge back, then drive the hips forward hard so the weight swings to chest height. The arms only guide it.'},
+ {id:'gm',name:'Good morning',slot:'cHinge',region:'lower',load:'db1',start:16,reps:10,subs:['backext','swing2'],cue:'Dumbbell held at your chest, feet hip-width, soft knees. Push your hips back until the torso is near parallel, back flat, then stand tall.'},
+ {id:'backext',name:'Back extension / superman',slot:'cHinge',region:'core',load:'bw',reps:10,subs:['gm','birddog'],cue:'Face down, arms long. Lift chest and legs a few inches together, hold 1-2 s, lower. Keep your neck neutral.'},
+ // circuit: core
+ {id:'woodchop',name:'Dumbbell woodchopper',slot:'cCore',region:'core',load:'db1',uni:1,start:16,reps:10,subs:['plankarm','deadbug'],cue:'Hold one dumbbell with both hands. Sweep it diagonally from high on one side to low on the other, turning your hips and feet with it. Reps per side.'},
+ {id:'plankarm',name:'Plank with arm lift',slot:'cCore',region:'core',load:'bw',reps:10,subs:['deadbug','birddog'],cue:'Forearm or high plank. Reach one arm forward without letting the hips twist, return, then alternate. 10 total reps.'},
+ {id:'hplankrow',name:'High-plank row',slot:'cCore',region:'core',load:'db1',uni:1,start:16,reps:10,subs:['plankarm','deadbug'],cue:'High plank, feet wide, dumbbell under one hand. Row it to your ribs while keeping hips square, then lower. Reps per side.'},
+ {id:'deadbug',name:'Dead bug',slot:'cCore',region:'core',load:'bw',uni:1,reps:10,subs:['birddog','plankarm'],cue:'On your back, arms up, knees over hips. Lower the opposite arm and leg toward the floor while your lower back stays pressed down, then switch. Reps per side.'},
+ {id:'birddog',name:'Birddog',slot:'cCore',region:'core',load:'bw',uni:1,reps:10,subs:['deadbug','backext'],cue:'On hands and knees. Reach one arm and the opposite leg long, pause without rotating, return. Reps per side.'},
+ {id:'scissor',name:'Scissor kicks',slot:'cCore',region:'core',load:'bw',timed:1,secs:30,subs:['deadbug','revplank'],cue:'On your back, lower back pressed down, legs a few inches off the floor. Cross them over each other in small controlled scissors for 30 s.'},
+ {id:'revplank',name:'Reverse plank',slot:'cCore',region:'core',load:'bw',timed:1,secs:30,subs:['scissor','backext'],cue:'Sit with hands behind you, fingers forward. Press hips up until you are a straight line from shoulders to heels. Hold 30 s.'},
+ // circuit: lateral / hips
+ {id:'sideplank',name:'Side plank',slot:'cLat',region:'core',load:'bw',timed:1,uni:1,secs:30,subs:['sidelegs','latpillar'],cue:'On one forearm, feet stacked, hips lifted so your body is a straight line. 30 s per side.'},
+ {id:'latpillar',name:'Lateral pillar bridge',slot:'cLat',region:'core',load:'bw',timed:1,uni:1,secs:30,subs:['sideplank','sidelegs'],cue:'Side bridge on the forearm with the top leg raised to hip height. Keep the hips high and still. 30 s per side.'},
+ {id:'sidelegs',name:'Side leg lifts',slot:'cLat',region:'lower',load:'bw',uni:1,reps:10,subs:['hipabd','sideplank'],cue:'Lie on your side, body in one line. Raise the top leg with the toes pointing forward, lower slowly. Reps per side.'},
+ {id:'hipabd',name:'Side-lying hip abduction',slot:'cLat',region:'lower',load:'bw',uni:1,reps:10,subs:['sidelegs'],cue:'Side-lying with hips stacked and the bottom knee bent. Lift the top leg slightly behind the body line, pause, and lower. Reps per side.'},
+ {id:'monster',name:'Monster walk',slot:'cLat',region:'lower',load:'bw',needs:['band'],reps:10,subs:['hipabd','sidelegs'],cue:'Band around the thighs or ankles, knees slightly bent. Take wide diagonal steps keeping tension on the band. 10 steps each way counts as 10.'},
+ {id:'copenhagen',name:'Copenhagen plank',slot:'cLat',region:'core',load:'bw',timed:1,uni:1,secs:20,needs:['bench'],optional:1,subs:['sideplank'],cue:'Side plank with your top foot resting on a bench. Lift the hips so the inner thigh of the top leg takes load. Short and optional; stop if the groin pinches. 20 s per side.'},
+ // circuit: upper back
+ {id:'cobra',name:'Cobra wings',slot:'cUp',region:'upper',load:'bw',timed:1,secs:30,subs:['swimmer','bentfly'],cue:'Face down, chest slightly off the floor. Sweep your arms from overhead out to your sides and back, squeezing the shoulder blades. 30 s.'},
+ {id:'bentrow',name:'Bent-over row',slot:'cUp',region:'upper',load:'db2',start:28,reps:10,subs:['onearmrow','bentfly'],cue:'Hinge forward with a flat back, dumbbells hanging. Row both to your ribs, squeeze, then lower with control.'},
+ {id:'bentfly',name:'Bent-over fly',slot:'cUp',region:'upper',load:'db2',start:4,reps:10,subs:['cobra','shoulderraise'],cue:'Hinge forward, soft elbows. Open your arms out to the sides until they are in line with your back, then lower slowly. Light weight.'},
+ {id:'onearmrow',name:'One-arm row',slot:'cUp',region:'upper',load:'db1',uni:1,dup:'row1',start:28,reps:10,subs:['bentrow'],cue:'Hand and knee on a support, pull the dumbbell to your hip with a steady pace. Reps per side.'},
+ {id:'swimmer',name:'Swimmer',slot:'cUp',region:'upper',load:'bw',timed:1,secs:30,subs:['cobra','backext'],cue:'Face down, arms and legs slightly lifted. Flutter opposite arm and leg up and down in small, quick strokes. 30 s.'},
+ {id:'shoulderraise',name:'Dumbbell shoulder raise',slot:'cUp',region:'upper',load:'db2',start:4,reps:10,subs:['bentfly'],cue:'Dumbbells at your sides. Raise your arms out to shoulder height with soft elbows, pause briefly, lower slowly. Keep the shoulders down.'},
+ // circuit: plyo (unlocks wk 10)
+ {id:'pogo',name:'Pogo hops',slot:'cPlyo',region:'lower',load:'bw',minWeek:10,reps:20,subs:['calf'],cue:'Stay tall and stiff-legged, bouncing off the balls of your feet with quick, quiet ground contacts. Land soft. 20 hops, bodyweight only.'},
+ // warm-up
+ {id:'w_legswing',name:'Leg swings',slot:'warm',timed:1,secs:30,uni:1,sides:['Left leg','Right leg'],cue:'Fingertips on a wall. Swing one leg front to back in a relaxed arc, a little higher each time. 30 s per leg.'},
+ {id:'w_hipcircle',name:'Hip circles',slot:'warm',timed:1,secs:30,uni:1,sides:['Clockwise','Counter-clockwise'],cue:'Hands on hips, feet planted. Draw big, slow circles with your pelvis, then reverse the direction.'},
+ {id:'w_bridge',name:'Glute bridges',slot:'warm',timed:1,secs:60,cue:'On your back, knees bent. Lift your hips, squeeze for a beat, lower. Smooth reps for the full minute.'},
+ {id:'w_squat',name:'Bodyweight squats',slot:'warm',timed:1,secs:60,cue:'Feet shoulder-width, chest tall. Sit down between your knees and stand, steady pace, for the full minute.'},
+ {id:'w_ankle',name:'Ankle rocks',slot:'warm',timed:1,secs:30,uni:1,sides:['Left ankle','Right ankle'],cue:'Half-kneeling with the front foot flat. Drive the knee forward over the toes without lifting the heel, then rock back. 30 s per side.'},
+ // cooldown
+ {id:'c_calf',name:'Calf stretch (wall)',slot:'cool',timed:1,secs:30,uni:1,cue:'Hands on a wall, one leg back with the heel down and knee straight. Lean in until you feel the calf stretch. 30 s per side.'},
+ {id:'c_hipflex',name:'Hip flexor stretch',slot:'cool',timed:1,secs:30,uni:1,cue:'Half-kneeling, tuck your pelvis under and shift forward slightly until the front of the back hip stretches. 30 s per side.'},
+ {id:'c_ham',name:'Hamstring stretch',slot:'cool',timed:1,secs:30,uni:1,cue:'Heel on a low step or the floor, leg straight, hinge forward from the hips with a flat back. 30 s per side.'},
+ {id:'c_glute',name:'Figure-4 glute stretch',slot:'cool',timed:1,secs:30,uni:1,cue:'On your back, ankle over the opposite knee. Pull the lower thigh toward your chest until the glute stretches. 30 s per side.'}
+];
+const LIB = {};
+LIB_ARR.forEach(e => { e.needs = e.needs || []; e.load = e.load || 'bw'; e.region = e.region || 'core'; LIB[e.id] = e; });
+const WARM = ['w_legswing','w_hipcircle','w_bridge','w_squat','w_ankle'];
+const COOL = ['c_calf','c_hipflex','c_ham','c_glute'];
+const poolOf = slot => LIB_ARR.filter(e => e.slot === slot && !e.optional).map(e => e.id);
+
+/* ---------- 3. PURE LOGIC ---------- */
+const pad = n => String(n).padStart(2, '0');
+const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+// Dates are handled as whole UTC day numbers so DST changes never shift a week boundary.
+const dayNum = ymd => { const [y,m,d] = ymd.split('-').map(Number); return Math.round(Date.UTC(y, m-1, d) / 864e5); };
+const numYmd = n => { const d = new Date(n * 864e5); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth()+1) + '-' + pad(d.getUTCDate()); };
+const addDays = (ymd, k) => numYmd(dayNum(ymd) + k);
+const dowOf = ymd => new Date(dayNum(ymd) * 864e5).getUTCDay();
+const localYmd = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate());
+const fmtMD = ymd => { const d = new Date(dayNum(ymd) * 864e5); return MON[d.getUTCMonth()] + ' ' + d.getUTCDate(); };
+const weekOf = (start, ymd) => Math.floor((dayNum(ymd) - dayNum(start)) / 7) + 1;
+const weekStart = (start, w) => addDays(start, 7 * (w - 1));
+const planEnd = start => addDays(start, 7 * (CONFIG.totalWeeks - 1) + 3);   // Saturday of the last week
+const dateInWeek = (start, w, dow) => { const ws = weekStart(start, w); for (let i = 0; i < 7; i++) { const d = addDays(ws, i); if (dowOf(d) === dow) return d; } return ws; };
+const phaseFor = w => CONFIG.phases.find(p => w >= p.from && w <= p.to) || CONFIG.phases[CONFIG.phases.length - 1];
+const fmtRange = r => r[0] === r[1] ? String(r[0]) : r[0] + '-' + r[1];
+
+/* rules for an exercise in a given plan week */
+function weekRules(week, ex) {
+  const ph = phaseFor(week), wk = CONFIG.weeks[week] || {};
+  const r = {week, phase: ph.id, tag: wk.tag || 'normal', label: wk.label || ph.name, sets: ph.sets, range: ph.rep.slice(), pct: null, rpe: wk.rpe || ph.rpe, noProgress: false};
+  if (wk.tag === 'cutback' || wk.tag === 'deload') { r.pct = wk.pct; r.noProgress = true; }
+  if (wk.tag === 'test' && ex && ex.region === 'lower') { r.sets = wk.legSets; r.range = wk.legRep.slice(); r.pct = wk.legPct; r.noProgress = true; }
+  if (ex && ex.fixedRep) r.range = ex.fixedRep.slice();
+  if (ex && ex.setsCap) r.sets = Math.min(r.sets, ex.setsCap);
+  return r;
+}
+function missingNeeds(ex, S) {
+  const m = [];
+  for (const n of ex.needs || []) { if (n === 'bench' && !S.hasBench) m.push('needs a bench or sturdy step'); if (n === 'band' && !S.hasBand) m.push('needs a resistance band'); }
+  return m;
+}
+const isAvail = (ex, S, week) => !!ex && missingNeeds(ex, S).length === 0 && (!ex.minWeek || week >= ex.minWeek);
+function weightOptions(ex, S) {
+  if (ex.load === 'bw') return [0];
+  let base = (ex.load === 'kb' && S.kbStops && S.kbStops.length) ? S.kbStops : S.stops;
+  base = [...new Set(base.map(Number).filter(x => x > 0))].sort((a, b) => a - b);
+  return ex.allowBW ? [0, ...base] : base;
+}
+function startWeight(ex, all, metric) {
+  if (!ex.start && all.includes(0)) return 0;
+  if (all.length === 1) return all[0];
+  const hint = (ex.start || 16) * (metric ? 0.4536 : 1) * 1.05;
+  let w = null; for (const s of all) if (s > 0 && s <= hint) w = s;
+  return w !== null ? w : (all.find(s => s > 0) || 0);
+}
+const rirOf = s => s.rir != null ? s.rir : (s.rpe != null ? Math.max(0, 10 - s.rpe) : 2);
+const okSet = s => (s.reps > 0) || (s.secs > 0);
+function lastSetsFor(sessions, exId, normalOnly) {
+  for (let i = sessions.length - 1; i >= 0; i--) {
+    const s = sessions[i]; if (normalOnly && s.tag && s.tag !== 'normal') continue;
+    const e = s.exercises.find(x => x.exId === exId && !x.skipped && x.sets.some(okSet));
+    if (e) return {date: s.date, tag: s.tag || 'normal', week: s.week, sets: e.sets.filter(okSet)};
+  }
+  return null;
+}
+const fmtW = (w, u) => w === 0 ? 'bodyweight' : w + ' ' + u;
+function optionList(ex, top, uniId) {
+  const o = ['More reps: build to ' + top + ' per set, still stopping with 2 in reserve', 'Slower lowering: 3 s down on every rep', 'Pause 2 s at the bottom of each rep'];
+  if (ex.harder) o.push('Harder version: ' + ex.harder);
+  if (uniId) o.push('Single-leg version: ' + LIB[uniId].name);
+  return o;
+}
+/* Double progression. p: {ex, range, sets, all (sorted weight options), last [{w,reps,rir}]|null, unit, metric, uni (id|null)} */
+function suggest(p) {
+  const {ex, range, sets, all, last} = p; const lo = range[0], hi = range[1], u = p.unit || 'lb';
+  const big = CONFIG.progression.bigJump, over = CONFIG.progression.overshoot;
+  const done = (last || []).filter(s => s.reps > 0);
+  if (!done.length) {
+    const w = startWeight(ex, all, p.metric);
+    return {action: 'start', w, prevW: w, target: [lo, hi], reason: 'No history yet: start at ' + fmtW(w, u) + '. Pick a load you could lift about ' + (hi + 3) + ' times.'};
+  }
+  const w = Math.max(...done.map(s => s.w || 0));
+  const at = done.filter(s => (s.w || 0) === w);
+  const minReps = Math.min(...at.map(s => s.reps)), minRir = Math.min(...at.map(s => s.rir));
+  const nxt = all.find(s => s > w); let prv; for (const s of all) if (s < w) prv = s;
+  const base = {prevW: w, target: [lo, hi]};
+  if (minReps < lo) {
+    if (prv !== undefined) return {...base, action: 'decrease', w: prv, reason: 'Missed the range (' + minReps + ' reps, need ' + lo + ') at ' + fmtW(w, u) + ': drop to ' + fmtW(prv, u) + '.'};
+    return {...base, action: 'hold', w, reason: 'Missed the range at your lightest load: hold ' + fmtW(w, u) + ', slow the tempo and focus on form.'};
+  }
+  if (minRir === 0) return {...base, action: 'hold', w, reason: 'Reached failure (RIR 0) at ' + fmtW(w, u) + ': hold the load and finish each set with 2 reps in reserve.'};
+  const enough = at.length >= Math.min(sets, 2);
+  const allTop = enough && at.every(s => s.reps >= hi && s.rir >= 2);
+  const uni = p.uni || null;
+  if (!allTop) {
+    const tail = (nxt === undefined && uni) ? ' You are at your top stop, so once you get there switch to ' + LIB[uni].name + '.' : '';
+    return {...base, action: 'hold', w, reason: 'Hold ' + fmtW(w, u) + ': get ' + hi + ' reps on every set with 2+ in reserve before moving up.' + tail};
+  }
+  if (nxt === undefined) {
+    if (uni) return {...base, action: 'variation', w, switchTo: uni, reason: 'Capped at ' + fmtW(w, u) + ' and you hit ' + hi + '+ reps with RIR ' + minRir + '. Progress with a single-leg version: ' + LIB[uni].name + '.'};
+    return {...base, action: 'intermediate', w, target: [hi, hi + 4], options: optionList(ex, hi + 4, null), reason: 'Capped at ' + fmtW(w, u) + ': add difficulty without more weight.'};
+  }
+  const jump = w > 0 ? (nxt - w) / w : 0;
+  if (jump <= big) return {...base, action: 'increase', w: nxt, reason: 'Hit ' + hi + ' reps on every set with RIR ' + minRir + ': up to ' + fmtW(nxt, u) + ' and restart at ' + lo + '.'};
+  if (at.every(s => s.reps >= hi + over)) return {...base, action: 'increase', w: nxt, reason: 'You reached ' + (hi + over) + ' reps at ' + fmtW(w, u) + ': step up to ' + fmtW(nxt, u) + ' (+' + Math.round(jump * 100) + '%), expect fewer reps at first.'};
+  return {...base, action: 'intermediate', w, target: [hi, hi + over], options: optionList(ex, hi + over, uni), reason: nxt + ' ' + u + ' is +' + Math.round(jump * 100) + '%, too big a step. Stay at ' + w + ' ' + u + ' and earn ' + (hi + over) + ' reps or add difficulty first.'};
+}
+/* Cutback / test / deload: pull the weight down, never up. Falls back to same weight + fewer reps if stops are too far apart. */
+function applyOverride(sug, rules, ex, all, u) {
+  if (!rules.pct) return sug;
+  const ref = sug.prevW != null ? sug.prevW : sug.w;   // last working weight; never progress in these weeks
+  const why = rules.label + (rules.tag === 'test' ? ' (legs light)' : '');
+  const pctTxt = Math.round(rules.pct * 100) + '%';
+  if (!ref) return {action: 'override', w: 0, prevW: 0, target: rules.range, reason: why + ': bodyweight, keep it easy (RPE 6 or less).'};
+  const tgt = ref * rules.pct; let cand;           // nearest stop below the working weight
+  for (const s of all) if (s > 0 && s < ref && (cand === undefined || Math.abs(s - tgt) < Math.abs(cand - tgt))) cand = s;
+  if (cand !== undefined && (ref - cand) / ref <= CONFIG.progression.overrideMaxDrop)
+    return {action: 'override', w: cand, prevW: ref, target: rules.range, reason: why + ': ~' + pctTxt + ' of ' + ref + ' ' + u + ' lands on ' + cand + ' ' + u + ' (' + Math.round(cand / ref * 100) + '%). No weight increases this week.'};
+  return {action: 'override', w: ref, prevW: ref, target: [rules.range[0], rules.range[0]], reason: why + ': no stop near ' + pctTxt + ' of ' + ref + ' ' + u + ' (stops are far apart), so keep ' + ref + ' ' + u + ' for fewer reps. Stop 3 reps short of failure.'};
+}
+function suggestFull(p, rules) { return applyOverride(suggest(p), rules, p.ex, p.all, p.unit || 'lb'); }
+
+const mmss = s => { s = Math.round(s); return Math.floor(s / 60) + ':' + pad(s % 60); };
+
+/* session builder */
+function buildSession(week, S) {
+  const wk = CONFIG.weeks[week] || {}, ph = phaseFor(week), rot = CONFIG.rotation, upperOnly = !!wk.upperOnly, idx = week - 1;
+  const okEx = e => e && isAvail(e, S, week) && !(upperOnly && e.region === 'lower');
+  const pick = (list, i, exclude) => { exclude = exclude || []; for (let k = 0; k < list.length; k++) { const id = list[(i + k) % list.length]; if (!exclude.includes(id) && okEx(LIB[id])) return id; } return null; };
+  const steps = [];
+  const add = (k, exId, extra) => { if (!exId) return; const st = Object.assign({k, exId, status: 'todo', sets: []}, extra || {}); st.plan = planFor(week, LIB[exId], k, ph.rounds); steps.push(st); };
+  WARM.forEach(id => add('warm', id));
+  const main = [];
+  if (!upperOnly) { main.push(pick(rot.squatA, idx)); main.push(pick(rot.squatB, idx, main)); main.push(pick(rot.hinge, idx, main)); }
+  main.push(pick(rot.pull, idx));
+  const p1 = pick(rot.push, idx); main.push(p1);
+  if (upperOnly) main.push(pick(rot.push, idx + 1, [p1]));
+  main.filter(Boolean).forEach(id => add('main', id));
+  if (!upperOnly) { add('main', pick(rot.calf, idx), {extra: 1}); add('main', pick(rot.tib, 0), {extra: 1}); }
+  const used = new Set(main), dups = new Set(main.filter(Boolean).map(id => LIB[id].dup).filter(Boolean)), cir = [];
+  (upperOnly ? CONFIG.circuit.slotsUpper : CONFIG.circuit.slots).forEach((slot, si) => {
+    const pool = poolOf(slot).filter(id => !cir.includes(id) && !used.has(id) && !(LIB[id].dup && dups.has(LIB[id].dup)));
+    const id = pick(pool, idx + si, []); if (id) cir.push(id);
+  });
+  if (!upperOnly && week >= CONFIG.circuit.plyo[0] && week <= CONFIG.circuit.plyo[1] && okEx(LIB.pogo)) cir.unshift('pogo');
+  for (let r = 1; r <= ph.rounds; r++) cir.forEach(id => add('circ', id, {round: r, rounds: ph.rounds}));
+  COOL.forEach(id => add('cool', id));
+  return {week, tag: wk.tag || 'normal', steps};
+}
+function planFor(week, ex, k, rounds) {
+  const r = weekRules(week, ex);
+  if (k === 'circ') { r.range = ex.timed ? [0, 0] : [10, 12]; r.sets = rounds || 2; }
+  return r;
+}
+function estMinutes(steps, S) {
+  let s = 0;
+  for (const st of steps) {
+    const e = LIB[st.exId];
+    if (st.k === 'warm') s += (e.uni ? 2 : 1) * e.secs;
+    else if (st.k === 'cool') continue;
+    else if (st.k === 'main') s += st.plan.sets * (40 + (st.extra ? Math.min(45, S.restSec) : S.restSec));
+    else s += (e.timed ? (e.uni ? 2 : 1) * e.secs : 40) + S.circuitRestSec;
+  }
+  return Math.round(s / 60);
+}
+
+/* stats */
+function linreg(pts) {
+  const n = pts.length; if (n < 2) return null;
+  const mx = pts.reduce((a, p) => a + p.x, 0) / n, my = pts.reduce((a, p) => a + p.y, 0) / n;
+  let nu = 0, de = 0; for (const p of pts) { nu += (p.x - mx) * (p.y - my); de += (p.x - mx) ** 2; }
+  return de ? {slope: nu / de, icpt: my - nu / de * mx} : null;
+}
+function ema(pts, a) { let v = null; return pts.map(p => { v = v === null ? p.y : v + a * (p.y - v); return {x: p.x, y: v}; }); }
+
+/* state shape + normalization (also used by import) */
+const DEFAULT_SETTINGS = {stops: [4,16,28,40,52], kbStops: [], hasBench: false, hasBand: false, startDate: CONFIG.startDate, units: 'imperial', restSec: 75, circuitRestSec: 20, sound: true, vibrate: true, wakeLock: true, theme: 'dark', holdMode: 'down', autoWarm: true};
+function normalize(raw) {
+  raw = (raw && typeof raw === 'object') ? raw : {};
+  const S = Object.assign({}, DEFAULT_SETTINGS, (raw.settings && typeof raw.settings === 'object') ? raw.settings : {});
+  S.stops = (Array.isArray(S.stops) ? S.stops : DEFAULT_SETTINGS.stops).map(Number).filter(x => x > 0 && isFinite(x));
+  if (!S.stops.length) S.stops = DEFAULT_SETTINGS.stops.slice();
+  S.stops = [...new Set(S.stops)].sort((a, b) => a - b);
+  S.kbStops = (Array.isArray(S.kbStops) ? S.kbStops : []).map(Number).filter(x => x > 0 && isFinite(x)).sort((a, b) => a - b);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(S.startDate)) S.startDate = CONFIG.startDate;
+  const arr = k => Array.isArray(raw[k]) ? raw[k] : [];
+  const sessions = arr('sessions').filter(s => s && s.date && Array.isArray(s.exercises)).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : (a.id || 0) - (b.id || 0));
+  return {v: 1, settings: S, sessions, body: arr('body').filter(x => x && x.date && isFinite(x.w)).sort((a, b) => a.date < b.date ? -1 : 1), current: raw.current && Array.isArray(raw.current.steps) ? raw.current : null};
+}
+const HAS_DOM = typeof document !== 'undefined' && !!document.getElementById('app');
+
+/* ---------- 4. STATE / STORAGE ---------- */
+const KEY = 'runstrength.v1';
+const Store = {mem: null, ok: true,
+  load() { try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : this.mem; } catch (e) { this.ok = false; return this.mem; } },
+  save(o) { this.mem = JSON.parse(JSON.stringify(o)); try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { this.ok = false; } },
+  clear() { this.mem = null; try { localStorage.removeItem(KEY); } catch (e) { this.ok = false; } }
+};
+let state = normalize(HAS_DOM ? Store.load() : null);
+const persist = () => { if (HAS_DOM) Store.save(state); };
+function exportJSON() { return JSON.stringify(Object.assign({app: 'run-strength', exportedAt: new Date().toISOString()}, state), null, 1); }
+function importJSON(str) {
+  let o; try { o = JSON.parse(str); } catch (e) { throw new Error('Not valid JSON'); }
+  if (!o || typeof o !== 'object' || (!o.settings && !o.sessions && !o.body)) throw new Error('This does not look like a backup from this app');
+  state = normalize(o); persist(); return state;
+}
+const unitW = () => state.settings.units === 'metric' ? 'kg' : 'lb';
+const isMetric = () => state.settings.units === 'metric';
+
+/* exported for tests (Node) */
+if (typeof globalThis !== 'undefined') globalThis.RS_LOGIC = {CONFIG, LIB, dayNum, numYmd, addDays, dowOf, localYmd, weekOf, weekStart, planEnd, dateInWeek, weekRules, suggest, applyOverride, suggestFull, weightOptions, buildSession, normalize, isAvail, lastSetsFor, DEFAULT_SETTINGS, linreg, estMinutes,
+  getState: () => state, setState: s => { state = s; }, exportJSON, importJSON};
+
+if (HAS_DOM) {
+/* ---------- 5. UI ---------- */
+const $ = id => document.getElementById(id);
+const S = () => state.settings;
+const ui = {tab: 'today', week: null, logTab: 'sessions', lift: null, editSet: null, saved: null};
+
+function h(tag, a, ...kids) {
+  const e = document.createElement(tag), later = {};
+  if (a) for (const k in a) {
+    const v = a[k]; if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'value' || k === 'checked' || k === 'selected') later[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) { if (c == null || c === false) continue; e.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  for (const k in later) e[k] = later[k];
+  return e;
+}
+function toast(msg) { const d = h('div', null, msg); $('toast').append(d); setTimeout(() => d.remove(), 2600); }
+function dialog(title, body, buttons) {
+  return new Promise(res => {
+    const prev = document.activeElement;
+    const close = v => { ov.remove(); document.removeEventListener('keydown', key); if (prev && prev.focus) prev.focus(); res(v); };
+    const key = e => { if (e.key === 'Escape') close(null); };
+    const ov = h('div', {class: 'ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': title, onclick: e => { if (e.target === ov) close(null); }},
+      h('div', {class: 'sheet'}, h('h2', null, title), typeof body === 'function' ? body(close) : body,
+        buttons ? h('div', {class: 'btnrow'}, buttons.map(b => h('button', {class: 'btn ' + (b.cls || ''), onclick: () => close(b.val)}, b.label))) : null));
+    document.body.append(ov); document.addEventListener('keydown', key);
+    const f = ov.querySelector('button'); if (f) f.focus();
+  });
+}
+const confirmD = (title, msg, ok, cls) => dialog(title, h('p', null, msg), [{label: 'Cancel', val: false}, {label: ok || 'Confirm', val: true, cls: cls || 'pri'}]);
+
+/* audio / vibration / wake lock (all best-effort) */
+let ac = null;
+function beep(freq, ms) {
+  if (!S().sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = freq || 880; o.type = 'sine';
+    g.gain.setValueAtTime(0.0001, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.25, ac.currentTime + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + (ms || 180) / 1000);
+    o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + (ms || 180) / 1000 + 0.02);
+  } catch (e) {}
+}
+function buzz(p) { if (!S().vibrate) return; try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
+let wl = null;
+async function lockOn() { try { if (S().wakeLock && 'wakeLock' in navigator && !wl) { wl = await navigator.wakeLock.request('screen'); wl.addEventListener('release', () => { wl = null; }); } } catch (e) { wl = null; } }
+function lockOff() { try { if (wl) wl.release(); } catch (e) {} wl = null; }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && state.current) lockOn(); });
+document.addEventListener('pointerdown', () => { try { if (S().sound && !ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac && ac.state === 'suspended') ac.resume(); } catch (e) {} }, {passive: true});
+
+/* timers */
+const rest = {end: 0, total: 0, label: '', lastBeep: 0};
+function startRest(sec, label) { rest.end = Date.now() + sec * 1000; rest.total = sec; rest.label = label || 'Rest'; rest.lastBeep = 0; updateRest(); }
+function updateRest() {
+  const left = rest.end ? Math.max(0, Math.ceil((rest.end - Date.now()) / 1000)) : 0;
+  $('rest').classList.toggle('on', !!rest.end); $('rest').setAttribute('aria-hidden', rest.end ? 'false' : 'true');
+  $('restT').textContent = mmss(left); $('restL').textContent = rest.label;
+}
+$('restS').onclick = () => { rest.end = 0; updateRest(); };
+$('restM').onclick = () => { if (rest.end) { rest.end -= 15000; updateRest(); } };
+$('restP').onclick = () => { if (rest.end) { rest.end += 15000; rest.lastBeep = 0; updateRest(); } };
+
+let hold = null;   // timed-hold state for the current step
+function holdFor(key, secs, uni, mode, sides, onDone) {
+  if (!hold || hold.key !== key) hold = {key, secs, uni: !!uni, mode, sides: sides || ['Left side', 'Right side'], side: 0, phase: 'idle', t0: 0, acc: 0, prepEnd: 0, beeped: false, last: 0, results: [], onDone};
+  hold.onDone = onDone; return hold;
+}
+const holdElapsed = () => hold.acc + (hold.phase === 'run' ? Date.now() - hold.t0 : 0);
+function holdStart() { if (hold && (hold.phase === 'idle' || hold.phase === 'paused')) { hold.phase = 'run'; hold.t0 = Date.now(); render(); } }
+function holdPause() { if (hold && hold.phase === 'run') { hold.acc += Date.now() - hold.t0; hold.phase = 'paused'; render(); } }
+function holdReset() { if (hold) { hold.acc = 0; hold.phase = 'idle'; hold.side = 0; hold.results = []; hold.beeped = false; render(); } }
+function holdFinishSide() {
+  if (!hold) return;
+  hold.results[hold.side] = Math.max(1, Math.round(holdElapsed() / 1000)); beep(1200, 350); buzz([250, 120, 250]);
+  if (hold.uni && hold.side < 1) { hold.side = 1; hold.acc = 0; hold.beeped = false; hold.phase = 'prep'; hold.prepEnd = Date.now() + 5000; }
+  else { hold.phase = 'done'; if (hold.onDone) hold.onDone(hold.results.slice()); }
+  render();
+}
+function holdLabel() {
+  if (!hold) return '';
+  const side = hold.uni ? hold.sides[hold.side] : '';
+  if (hold.phase === 'prep') return 'Switch sides: ' + side + ' starts in ' + Math.max(0, Math.ceil((hold.prepEnd - Date.now()) / 1000)) + ' s';
+  if (hold.phase === 'done') return 'Done';
+  return (side ? side + ' · ' : '') + (hold.mode === 'up' ? 'count up, target ' + hold.secs + ' s' : 'count down');
+}
+function holdDisplay() {
+  if (!hold) return '0:00';
+  if (hold.phase === 'prep') return String(Math.max(0, Math.ceil((hold.prepEnd - Date.now()) / 1000)));
+  if (hold.phase === 'done') return '0:00';
+  const el = holdElapsed() / 1000;
+  return mmss(hold.mode === 'up' ? el : Math.max(0, Math.ceil(hold.secs - el)));
+}
+setInterval(() => {
+  const now = Date.now();
+  if (rest.end) {
+    const left = Math.ceil((rest.end - now) / 1000);
+    if (left <= 0) { rest.end = 0; beep(988, 320); buzz([200, 100, 200]); }
+    else if (left <= 3 && left !== rest.lastBeep) { rest.lastBeep = left; beep(660, 80); }
+    updateRest();
+  }
+  if (hold) {
+    if (hold.phase === 'prep' && now >= hold.prepEnd) { hold.phase = 'run'; hold.t0 = now; beep(880, 200); render(); }
+    else if (hold.phase === 'run') {
+      const el = holdElapsed() / 1000, left = Math.ceil(hold.secs - el);
+      if (hold.mode === 'down') { if (el >= hold.secs) { holdFinishSide(); return; } if (left <= 3 && left !== hold.last) { hold.last = left; beep(660, 70); } }
+      else if (el >= hold.secs && !hold.beeped) { hold.beeped = true; beep(1000, 300); buzz(200); }
+    }
+    const d = $('hdisp'); if (d) d.textContent = holdDisplay(); const l = $('hlbl'); if (l) l.textContent = holdLabel();
+  }
+}, 250);
+
+/* shared widgets */
+function stepper(val, min, max, step, onchange, label) {
+  let v = val; const out = h('output', null, String(v));
+  const upd = n => { v = Math.min(max, Math.max(min, Math.round(n * 100) / 100)); out.textContent = v; onchange(v); };
+  return h('div', {class: 'stepper', role: 'group', 'aria-label': label},
+    h('button', {class: 'btn sq', 'aria-label': 'Decrease ' + label, onclick: () => upd(v - step)}, '−'), out,
+    h('button', {class: 'btn sq', 'aria-label': 'Increase ' + label, onclick: () => upd(v + step)}, '+'));
+}
+function weightSelect(opts, val, onchange, label) {
+  const o = (val == null || opts.includes(val)) ? opts : [...opts, val].sort((a, b) => a - b);
+  return h('select', {'aria-label': label, onchange: e => onchange(Number(e.target.value))}, o.map(w => h('option', {value: w, selected: w === val}, w === 0 ? 'Bodyweight' : w + ' ' + unitW())));
+}
+const seg = (items, val, on, label) => h('div', {class: 'seg', role: 'group', 'aria-label': label || 'Options'}, items.map(([k, t]) => h('button', {'aria-pressed': String(val === k), onclick: () => on(k)}, t)));
+const field = (label, input, cls) => h('div', {class: cls || ''}, h('label', {class: 'f'}, label), input);
+const chip = (t, c) => h('span', {class: 'chip ' + (c || '')}, t);
+const fmtSets = sets => sets.filter(okSet).map(s => (s.secs && !s.reps ? s.secs + 's' : (s.w ? s.w + '×' : s.w === 0 ? 'BW×' : '') + s.reps)).join(', ');
+const shortDate = ymd => fmtMD(ymd);
+const tagChip = tag => tag === 'normal' || !tag ? null : chip(tag === 'test' ? 'Test week' : tag === 'cutback' ? 'Cutback' : 'Deload', 'wa');
+
+/* ---------- navigation ---------- */
+const TABS = [['today', 'Today', 'M12 3v2M5.6 5.6l1.4 1.4M3 12h2M19 12h2M17 7l1.4-1.4M7 12a5 5 0 1 1 10 0c0 3-2 4-2 6H9c0-2-2-3-2-6zM9 21h6'],
+  ['plan', 'Plan', 'M4 5h16v15H4zM4 10h16M9 3v4M15 3v4'], ['log', 'Log', 'M5 4h14v16H5zM9 9h6M9 13h6M9 17h3'], ['settings', 'Settings', 'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6']];
+function buildNav() {
+  const n = $('nav'); n.innerHTML = '';
+  TABS.forEach(([k, t, d]) => {
+    const b = h('button', {'aria-current': ui.tab === k ? 'page' : null, 'aria-label': t, onclick: () => { ui.tab = k; render(); window.scrollTo(0, 0); }});
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; b.append(t); n.append(b);
+  });
+}
+function applyTheme() {
+  let t = S().theme; if (t === 'system') t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', t === 'light' ? '#f3f5f8' : '#0e1116');
+}
+function curWeek() { return weekOf(S().startDate, localYmd()); }
+function clampWeek(w) { return Math.max(1, Math.min(CONFIG.totalWeeks, w)); }
+function render() {
+  applyTheme(); buildNav();
+  const cw = curWeek(), chipEl = $('wkchip');
+  chipEl.textContent = cw < 1 ? 'Starts ' + fmtMD(S().startDate) : cw > CONFIG.totalWeeks ? 'Plan complete' : 'Week ' + cw + ' of ' + CONFIG.totalWeeks;
+  const v = $('view'); v.innerHTML = '';
+  v.append(({today: viewToday, plan: viewPlan, log: viewLog, settings: viewSettings})[ui.tab]());
+  if (ui.tab === 'log') requestAnimationFrame(drawLogChart);
+}
+
+/* ---------- Today ---------- */
+function suggestFor(st) {
+  const ex = LIB[st.exId]; if (ex.timed) return null;
+  const all = weightOptions(ex, S()), week = st.plan.week;
+  const h1 = lastSetsFor(state.sessions, ex.id, true) || lastSetsFor(state.sessions, ex.id, false);
+  const last = h1 ? h1.sets.map(s => ({w: s.w || 0, reps: s.reps || 0, rir: rirOf(s)})) : null;
+  const uni = (ex.uniNext || []).find(id => isAvail(LIB[id], S(), week)) || null;
+  return suggestFull({ex, range: st.plan.range, sets: st.plan.sets, all, last, unit: unitW(), metric: isMetric(), uni}, st.plan);
+}
+function viewToday() {
+  const root = h('div', {class: 'stack'});
+  if (state.current) { root.append(...runnerView()); return root; }
+  const sd = S().startDate, cw = curWeek(), today = localYmd();
+  if (ui.week == null) ui.week = clampWeek(cw);
+  const week = ui.week, ph = phaseFor(week), wk = CONFIG.weeks[week] || {};
+  const ws = weekStart(sd, week);
+  if (ui.saved) { root.append(h('div', {class: 'card'}, h('h2', {class: 'ok'}, 'Session saved'), h('p', {class: 'sm'}, ui.saved), h('div', {class: 'row'}, h('button', {class: 'btn s', onclick: () => { ui.saved = null; ui.tab = 'log'; ui.logTab = 'sessions'; render(); }}, 'View in Log'), h('button', {class: 'btn s ghost', onclick: () => { ui.saved = null; render(); }}, 'Dismiss')))); }
+  const banner = cw < 1 ? 'Plan starts ' + fmtMD(sd) + ' (' + (dayNum(sd) - dayNum(today)) + ' days). Showing week 1.' : cw > CONFIG.totalWeeks ? 'Plan finished ' + fmtMD(planEnd(sd)) + '. Browse any week below.' : null;
+  root.append(h('div', {class: 'card'},
+    h('div', {class: 'row sp'},
+      h('button', {class: 'btn s', 'aria-label': 'Previous week', disabled: week <= 1, onclick: () => { ui.week = week - 1; render(); }}, '◀'),
+      h('div', {style: 'text-align:center'}, h('h2', {style: 'margin:0'}, 'Week ' + week + ' of ' + CONFIG.totalWeeks), h('div', {class: 'mu sm'}, fmtMD(ws) + ' – ' + fmtMD(addDays(ws, 6)))),
+      h('button', {class: 'btn s', 'aria-label': 'Next week', disabled: week >= CONFIG.totalWeeks, onclick: () => { ui.week = week + 1; render(); }}, '▶')),
+    h('div', {class: 'row', style: 'margin-top:8px'}, chip(ph.name, 'ac'), tagChip(wk.tag), week !== clampWeek(cw) && cw >= 1 && cw <= CONFIG.totalWeeks ? h('button', {class: 'btn s ghost', onclick: () => { ui.week = cw; render(); }}, 'Go to this week') : null),
+    h('p', {class: 'sm mu'}, ph.desc), banner ? h('p', {class: 'sm wa'}, banner) : null));
+  root.append(...strengthPreview(week));
+  return root;
+}
+function strengthPreview(week) {
+  const sd = S().startDate, date = dateInWeek(sd, week, 3), sess = buildSession(week, S()), wk = CONFIG.weeks[week] || {}, ph = phaseFor(week);
+  const out = [], mins = estMinutes(sess.steps, S());
+  const done = state.sessions.find(s => s.week === week);
+  const rulesLine = wk.upperOnly ? 'Upper body + core only, 2 x 6 at ~70%.' : wk.tag === 'test' ? 'Legs light: 2 x 6 at ~75%. Upper body: ' + ph.sets + ' x ' + fmtRange(ph.rep) + '.' : wk.tag === 'cutback' ? ph.sets + ' x ' + fmtRange(ph.rep) + ' at ~' + Math.round(wk.pct * 100) + '% weight, RPE ' + wk.rpe + '.' : wk.tag === 'deload' ? '2 x 6 at ~70% weight, RPE 6.' : ph.sets + ' x ' + fmtRange(ph.rep) + ', RPE ' + ph.rpe + '.';
+  out.push(h('div', {class: 'card'}, h('h2', null, 'Wed ' + fmtMD(date) + ': strength'), h('p', null, rulesLine), h('p', {class: 'sm mu'}, '~' + mins + ' min plus optional cooldown. Sets are logged on today\'s date (' + fmtMD(localYmd()) + ').'),
+    done ? h('p', {class: 'sm ok'}, '✓ A session is already logged for this week.') : null,
+    h('button', {class: 'btn pri blk', style: 'margin-top:8px', onclick: () => startSession(week)}, 'Start session')));
+  const blocks = [['warm', 'A. Warm-up (5 min)'], ['main', 'B. Strength'], ['circ', 'C. Finisher circuit'], ['cool', 'D. Cooldown (optional)']];
+  const body = h('div', {class: 'card'});
+  for (const [k, name] of blocks) {
+    const ss = sess.steps.filter(s => s.k === k); if (!ss.length) continue;
+    body.append(h('h3', null, name));
+    const seen = new Set();
+    for (const st of ss) {
+      const ex = LIB[st.exId]; if (k === 'circ') { if (seen.has(st.exId)) continue; seen.add(st.exId); }
+      let right = '';
+      if (k === 'main' || k === 'circ') { const sg = suggestFor(st); if (sg) right = (sg.w === 0 ? 'BW' : sg.w + ' ' + unitW()) + ' · ' + (k === 'circ' ? '' : st.plan.sets + '×') + fmtRange(sg.target || st.plan.range) + (ex.uni && k === 'main' ? '/side' : ''); else right = (ex.uni ? 2 : 1) * ex.secs + ' s' + (k === 'circ' && ex.uni ? ' /side' : ''); }
+      else right = (ex.uni ? ex.secs + ' s/side' : ex.secs + ' s');
+      body.append(h('div', {class: 'row sp', style: 'padding:4px 0;border-bottom:1px solid var(--bd)'}, h('span', null, ex.name, k === 'circ' ? ' ' : '', k === 'circ' ? h('span', {class: 'mu xs'}, '×' + st.rounds) : ''), h('span', {class: 'mu sm'}, right)));
+    }
+  }
+  out.push(body); return out;
+}
+
+function startSession(week) {
+  const sess = buildSession(week, S());
+  state.current = {id: Date.now(), date: localYmd(), week, tag: sess.tag, startedAt: Date.now(), steps: sess.steps, idx: 0, note: ''};
+  hold = null; persist(); lockOn(); ui.saved = null; render(); window.scrollTo(0, 0);
+}
+const BLOCKS = {warm: 'A. Warm-up', main: 'B. Strength', circ: 'C. Finisher circuit', cool: 'D. Cooldown (optional)'};
+function goStep(i, auto) {
+  const c = state.current; c.idx = Math.max(0, Math.min(c.steps.length, i)); hold = null; persist(); render(); window.scrollTo(0, 0);
+  const st = c.steps[c.idx]; if (auto && st && st.k === 'warm') holdStart();
+}
+function ensureSets(st) {
+  if (st.sets.length) return;
+  const sug = suggestFor(st), ex = LIB[st.exId], n = st.plan.sets;
+  const reps = ex.timed ? 0 : sug ? sug.target[0] : st.plan.range[0];
+  for (let i = 0; i < n; i++) st.sets.push({w: sug ? sug.w : 0, reps, rpe: 7, note: '', done: false});
+}
+function restSecFor(st, nextRoundChange) { return st.k === 'circ' ? (nextRoundChange ? S().restSec : S().circuitRestSec) : st.extra ? Math.min(45, S().restSec) : S().restSec; }
+function runnerView() {
+  const c = state.current, steps = c.steps, i = c.idx, out = [];
+  const total = steps.length;
+  out.push(h('div', {class: 'card'}, h('div', {class: 'row sp'}, h('div', null, h('div', {class: 'xs mu'}, i < total ? BLOCKS[steps[i].k] : 'Finished'), h('div', {class: 'sm'}, 'Step ' + Math.min(i + 1, total) + ' of ' + total + ' · Week ' + c.week)),
+    h('div', {class: 'row'}, h('button', {class: 'btn s ghost', disabled: i <= 0, 'aria-label': 'Previous step', onclick: () => goStep(i - 1)}, '←'), h('button', {class: 'btn s dng', onclick: endSession}, 'End'))),
+    h('div', {class: 'prog', style: 'margin-top:8px', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': total, 'aria-valuenow': i}, h('i', {style: 'width:' + Math.round(100 * i / total) + '%'}))));
+  if (i >= total) { out.push(finishCard()); return out; }
+  const st = steps[i], ex = LIB[st.exId];
+  if (st.k === 'warm' || st.k === 'cool') out.push(timedCard(st, ex)); else if (st.k === 'main') out.push(mainCard(st, ex)); else out.push(circCard(st, ex));
+  return out;
+}
+function holdBlock(st, ex, mode, onDone) {
+  const hd = holdFor(c_key(), ex.secs, ex.uni, mode, ex.sides, onDone);
+  const btns = [];
+  if (hd.phase === 'idle' || hd.phase === 'paused') btns.push(h('button', {class: 'btn pri grow', onclick: holdStart}, hd.phase === 'paused' ? 'Resume' : 'Start'));
+  else if (hd.phase === 'run') btns.push(h('button', {class: 'btn grow', onclick: holdPause}, 'Pause'));
+  if (hd.phase === 'run' && mode === 'up') btns.push(h('button', {class: 'btn pri grow', onclick: holdFinishSide}, hd.uni && hd.side < 1 ? 'Finish side 1' : 'Finish'));
+  if (hd.phase !== 'idle' && hd.phase !== 'done') btns.push(h('button', {class: 'btn s ghost', onclick: holdReset}, 'Reset'));
+  if (hd.phase === 'prep') btns.push(h('button', {class: 'btn pri grow', onclick: () => { hold.prepEnd = Date.now(); }}, 'Start now'));
+  return h('div', {style: 'margin:10px 0'}, h('div', {class: 'bigtime', id: 'hdisp', role: 'timer', 'aria-label': 'Timer'}, holdDisplay()), h('div', {class: 'hlbl', id: 'hlbl'}, holdLabel()), h('div', {class: 'row', style: 'margin-top:8px;min-height:56px'}, btns));
+}
+const c_key = () => state.current.idx + ':' + state.current.steps[state.current.idx].exId;
+function timedCard(st, ex) {
+  const c = state.current, i = c.idx;
+  const next = () => goStep(i + 1, st.k === 'warm' && S().autoWarm);
+  const card = h('div', {class: 'card'}, h('h2', null, ex.name), h('p', {class: 'sm'}, ex.cue),
+    holdBlock(st, ex, 'down', () => { st.status = 'done'; persist(); if (st.k === 'warm' && S().autoWarm) setTimeout(() => { if (state.current && state.current.idx === i) next(); }, 1300); }),
+    h('div', {class: 'row'}, h('button', {class: 'btn ' + (hold && hold.phase === 'done' ? 'pri' : ''), style: 'flex:2', onclick: next}, st.k === 'cool' && i === c.steps.length - 1 ? 'Finish' : 'Next →'), h('button', {class: 'btn ghost', style: 'flex:1', onclick: () => { st.status = 'skipped'; next(); }}, 'Skip')));
+  if (st.k === 'cool') card.append(h('button', {class: 'btn s ghost blk', style: 'margin-top:8px', onclick: () => goStep(c.steps.length)}, 'Skip rest of cooldown'));
+  if (st.k === 'warm') card.append(h('button', {class: 'btn s ghost blk', style: 'margin-top:8px', onclick: () => { const j = c.steps.findIndex(s => s.k !== 'warm'); goStep(j < 0 ? c.steps.length : j); }}, 'Skip warm-up'));
+  return card;
+}
+function suggestionBox(st, sug) {
+  if (!sug) return null;
+  const down = sug.action === 'decrease' || sug.action === 'override';
+  const tl = (sug.w === 0 ? 'Bodyweight' : sug.w + ' ' + unitW()) + ' · ' + fmtRange(sug.target) + ' reps';
+  const box = h('div', {class: 'sug' + (down ? ' dn' : '')}, h('b', null, 'Suggested: ' + tl), h('div', {class: 'sm'}, sug.reason));
+  if (sug.options) box.append(h('ul', {class: 'sm'}, sug.options.map(o => h('li', null, o))));
+  if (sug.switchTo) box.append(h('button', {class: 'btn s', style: 'margin-top:8px', onclick: () => swapEx(st, sug.switchTo)}, 'Switch to ' + LIB[sug.switchTo].name));
+  return box;
+}
+function lastLine(exId) {
+  const l = lastSetsFor(state.sessions, exId, false); if (!l) return h('div', {class: 'sm mu'}, 'Last time: no history yet.');
+  return h('div', {class: 'sm mu'}, 'Last time (' + shortDate(l.date) + (l.tag !== 'normal' ? ', ' + l.tag : '') + '): ' + fmtSets(l.sets));
+}
+function chipsFor(st, ex) {
+  const r = st.plan;
+  return h('div', {class: 'row'}, chip(r.sets + ' × ' + (ex.timed ? ex.secs + ' s' : fmtRange(r.range)) + (ex.uni ? ' per side' : '')), chip('RPE ' + r.rpe), r.tag !== 'normal' ? chip(r.label, 'wa') : null, st.extra ? chip('Runner extra') : null, ex.load === 'kb' ? chip('1 DB, kettlebell-style') : ex.load === 'db2' ? chip('weight per hand') : null);
+}
+function actionRow(st, extraBtns) {
+  return h('div', {class: 'row', style: 'margin-top:10px'}, extraBtns || null,
+    h('button', {class: 'btn s grow', onclick: () => substitute(st)}, 'Substitute'),
+    h('button', {class: 'btn s ghost grow', onclick: () => skipStep(st)}, 'Skip'));
+}
+function skipStep(st) { st.status = 'skipped'; persist(); goStep(state.current.idx + 1); }
+function mainCard(st, ex) {
+  ensureSets(st);
+  const sug = suggestFor(st), opts = weightOptions(ex, S()), c = state.current;
+  const firstUndone = st.sets.findIndex(s => !s.done), allDone = firstUndone < 0;
+  const card = h('div', {class: 'card'}, h('h2', null, ex.name), chipsFor(st, ex), h('div', {style: 'height:8px'}), suggestionBox(st, sug), h('div', {style: 'height:6px'}), lastLine(ex.id), h('p', {class: 'sm'}, ex.cue));
+  if (st.status === 'skipped') { card.append(h('p', {class: 'wa'}, 'Skipped.'), h('button', {class: 'btn', onclick: () => { st.status = 'todo'; persist(); render(); }}, 'Undo skip')); return card; }
+  st.sets.forEach((s, i) => {
+    const editing = ui.editSet === st.exId + ':' + i, cur = i === firstUndone;
+    if (s.done && !editing) { card.append(h('div', {class: 'setrow done row sp'}, h('span', null, '✓ Set ' + (i + 1) + ': ', s.w === 0 ? 'BW' : s.w + ' ' + unitW(), ' × ' + s.reps + ' · RPE ' + s.rpe + (s.note ? ' · ' + s.note : '')), h('button', {class: 'btn s ghost', 'aria-label': 'Edit set ' + (i + 1), onclick: () => { ui.editSet = st.exId + ':' + i; render(); }}, 'Edit'))); return; }
+    if (!cur && !editing) { card.append(h('div', {class: 'setrow mu'}, 'Set ' + (i + 1) + ': ' + (s.w === 0 ? 'BW' : s.w + ' ' + unitW()) + ' × ' + s.reps + ' planned')); return; }
+    const rl = h('span', {class: 'sm mu'}), upd = () => { rl.textContent = 'RPE ' + s.rpe + ' · about ' + Math.max(0, 10 - s.rpe) + ' reps left'; };
+    upd();
+    card.append(h('div', {class: 'setrow cur'}, h('b', null, 'Set ' + (i + 1) + ' of ' + st.sets.length), h('div', {style: 'height:6px'}),
+      ex.load === 'bw' ? null : field(ex.load === 'db2' ? 'Weight per hand' : 'Weight', weightSelect(opts, s.w, v => { s.w = v; persist(); }, 'Weight for set ' + (i + 1))),
+      field('Reps' + (ex.uni ? ' per side' : ''), stepper(s.reps, 0, 60, 1, v => { s.reps = v; persist(); }, 'reps')),
+      h('div', null, h('label', {class: 'f'}, 'Effort (RPE 1-10)'), h('input', {type: 'range', min: 1, max: 10, step: 1, value: s.rpe, 'aria-label': 'Effort RPE', oninput: e => { s.rpe = Number(e.target.value); upd(); persist(); }}), rl),
+      h('input', {type: 'text', placeholder: 'Note (optional)', 'aria-label': 'Note', value: s.note || '', style: 'margin-top:6px', oninput: e => { s.note = e.target.value; persist(); }}),
+      h('button', {class: 'btn pri blk', style: 'margin-top:10px', onclick: () => {
+        s.done = true; ui.editSet = null; const nx = st.sets.find((t, j) => !t.done && j !== i);
+        if (nx && !editing) { nx.w = s.w; }
+        persist();
+        const last = st.sets.every(t => t.done);
+        if (!editing) startRest(restSecFor(st), last ? 'Rest, then next exercise' : 'Rest before set ' + (st.sets.findIndex(t => !t.done) + 1));
+        render();
+      }}, editing ? 'Save set' : 'Log set')));
+  });
+  const nextBtn = h('button', {class: 'btn pri blk', style: 'margin-top:10px', onclick: () => { st.status = 'done'; persist(); goStep(c.idx + 1); }}, allDone ? 'Next exercise →' : 'Next (skip remaining sets) →');
+  card.append(nextBtn);
+  card.append(actionRow(st, h('button', {class: 'btn s grow', onclick: () => { st.sets.push({w: st.sets[st.sets.length - 1].w, reps: st.sets[st.sets.length - 1].reps, rpe: 7, note: '', done: false}); persist(); render(); }}, 'Add set')));
+  return card;
+}
+function circCard(st, ex) {
+  ensureSets(st);
+  const s = st.sets[0], c = state.current, opts = weightOptions(ex, S()), sug = suggestFor(st);
+  const pos = c.steps.filter(x => x.k === 'circ' && x.round === st.round); const j = pos.indexOf(st) + 1;
+  const card = h('div', {class: 'card'}, h('h2', null, ex.name), h('div', {class: 'row'}, chip('Round ' + st.round + ' of ' + st.rounds, 'ac'), chip('Exercise ' + j + ' of ' + pos.length), ex.timed ? chip(ex.secs + ' s' + (ex.uni ? ' per side' : '')) : chip((ex.reps || 10) + ' reps' + (ex.uni ? ' per side' : '')), st.plan.tag !== 'normal' ? chip(st.plan.label, 'wa') : null),
+    h('p', {class: 'sm'}, ex.cue));
+  if (st.status === 'skipped') { card.append(h('p', {class: 'wa'}, 'Skipped.'), h('button', {class: 'btn', onclick: () => { st.status = 'todo'; persist(); render(); }}, 'Undo skip')); return card; }
+  const nextRound = c.steps[c.idx + 1] && c.steps[c.idx + 1].k === 'circ' && c.steps[c.idx + 1].round !== st.round;
+  const advance = () => { st.status = 'done'; s.done = true; persist(); startRest(restSecFor(st, nextRound), nextRound ? 'Round done: rest' : 'Next exercise'); goStep(c.idx + 1); };
+  if (!ex.timed) {
+    if (sug && ex.load !== 'bw') card.append(suggestionBox(st, sug), h('div', {style: 'height:6px'}), lastLine(ex.id));
+    card.append(
+      ex.load === 'bw' ? null : field('Weight', weightSelect(opts, s.w, v => { s.w = v; persist(); }, 'Weight')),
+      field('Reps' + (ex.uni ? ' per side' : ''), stepper(s.reps || ex.reps || 10, 0, 60, 1, v => { s.reps = v; persist(); }, 'reps')),
+      h('button', {class: 'btn pri blk', style: 'margin-top:10px', onclick: () => { if (!s.reps) s.reps = ex.reps || 10; advance(); }}, 'Done → next'));
+  } else {
+    card.append(ex.load === 'bw' ? null : field('Weight', weightSelect(opts, s.w, v => { s.w = v; persist(); }, 'Weight')),
+      holdBlock(st, ex, S().holdMode, res => { s.secs = res.reduce((a, b) => a + (b || 0), 0) / Math.max(1, res.filter(Boolean).length); s.secs = Math.round(s.secs); s.reps = 0; }),
+      h('button', {class: 'btn blk ' + (hold && hold.phase === 'done' ? 'pri' : ''), onclick: () => { if (!s.secs) s.secs = ex.secs; advance(); }}, 'Done → next'));
+  }
+  card.append(actionRow(st));
+  return card;
+}
+async function endSession() {
+  const r = await dialog('End session?', h('p', null, 'Save what you have logged so far, or discard this session.'), [{label: 'Keep going', val: null}, {label: 'Discard', val: 'discard', cls: 'dng'}, {label: 'Save', val: 'save', cls: 'pri'}]);
+  if (r === 'discard') { if (await confirmD('Discard session?', 'Nothing from this session will be saved.', 'Discard', 'dng')) { state.current = null; hold = null; rest.end = 0; updateRest(); lockOff(); persist(); render(); } }
+  else if (r === 'save') saveSession();
+}
+function finishCard() {
+  const c = state.current, done = c.steps.filter(s => s.status === 'done' && s.sets.some(t => t.done));
+  const mins = Math.max(1, Math.round((Date.now() - c.startedAt) / 60000));
+  return h('div', {class: 'card'}, h('h2', null, 'Session complete'), h('p', null, mins + ' min · ' + done.length + ' exercises logged.'),
+    field('Session note (optional)', h('input', {type: 'text', value: c.note || '', 'aria-label': 'Session note', oninput: e => { c.note = e.target.value; persist(); }})),
+    h('button', {class: 'btn pri blk', style: 'margin-top:10px', onclick: saveSession}, 'Save session'), h('button', {class: 'btn blk ghost', style: 'margin-top:8px', onclick: () => goStep(c.steps.length - 1)}, '← Back'));
+}
+function saveSession() {
+  const c = state.current, exercises = [];
+  for (const st of c.steps) {
+    if (st.k === 'warm' || st.k === 'cool') continue;
+    const sets = st.sets.filter(s => s.done).map(s => ({w: s.w || 0, reps: s.reps || 0, secs: s.secs || 0, rpe: s.rpe, note: s.note || ''}));
+    if (!sets.length && st.status !== 'skipped') continue;
+    exercises.push({exId: st.exId, name: LIB[st.exId].name, block: st.k, skipped: st.status === 'skipped' && !sets.length, subbedFrom: st.subbedFrom || null, round: st.round || null, sets});
+  }
+  const rec = {id: c.id, date: c.date, week: c.week, tag: c.tag, mins: Math.max(1, Math.round((Date.now() - c.startedAt) / 60000)), note: c.note || '', exercises};
+  state.sessions.push(rec); state.sessions.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : a.id - b.id);
+  state.current = null; hold = null; rest.end = 0; updateRest(); lockOff(); persist();
+  ui.saved = 'Week ' + c.week + ', ' + rec.exercises.filter(e => !e.skipped).length + ' exercises, ' + rec.mins + ' min.'; ui.week = clampWeek(c.week); render(); window.scrollTo(0, 0);
+}
+function swapEx(st, id, keepSets) {
+  const c = state.current, old = st.exId; st.subbedFrom = st.subbedFrom || old; st.exId = id; st.sets = []; st.status = 'todo';
+  st.plan = planFor(c.week, LIB[id], st.k, st.rounds || 2);
+  if (st.k === 'circ') c.steps.forEach(x => { if (x !== st && x.k === 'circ' && x.exId === old) { x.exId = id; x.subbedFrom = x.subbedFrom || old; x.sets = []; x.plan = planFor(c.week, LIB[id], 'circ', x.rounds); } });
+  hold = null; persist(); render(); toast('Swapped to ' + LIB[id].name);
+}
+async function substitute(st) {
+  const c = state.current, ex = LIB[st.exId], inSession = new Set(c.steps.map(s => s.exId));
+  const ids = [...new Set([...(ex.subs || []), ...LIB_ARR.filter(e => e.slot === ex.slot).map(e => e.id)])].filter(id => id !== st.exId && LIB[id] && (st.k !== 'circ' || true));
+  const wk = CONFIG.weeks[c.week] || {};
+  const items = ids.map(id => { const e = LIB[id], miss = missingNeeds(e, S()); if (e.minWeek && c.week < e.minWeek) miss.push('unlocks in week ' + e.minWeek); if (wk.upperOnly && e.region === 'lower') miss.push('lower body is off this week'); return {id, e, miss, inS: inSession.has(id)}; });
+  const r = await dialog('Substitute for ' + ex.name, close => h('div', null, h('p', {class: 'sm mu'}, 'Options that fit your equipment are listed first.'),
+    ...items.sort((a, b) => (a.miss.length ? 1 : 0) - (b.miss.length ? 1 : 0)).map(it => h('button', {class: 'pick', disabled: it.miss.length > 0, onclick: () => close(it.id)}, it.e.name, h('small', null, it.miss.length ? it.miss.join(', ') : (it.inS ? 'already in this session' : it.e.cue.split('.')[0] + '.'))))), [{label: 'Cancel', val: null}]);
+  if (r) swapEx(st, r);
+}
+
+/* ---------- Plan ---------- */
+function wedSummary(w) {
+  const wk = CONFIG.weeks[w] || {}, ph = phaseFor(w), rg = fmtRange(ph.rep);
+  if (wk.upperOnly) return 'Upper + core only · 2×6 @ ~70%';
+  if (wk.tag === 'test') return 'Legs light 2×6 · upper ' + ph.sets + '×' + rg;
+  if (wk.tag === 'cutback') return ph.sets + '×' + rg + ' · cutback ~' + Math.round(wk.pct * 100) + '%';
+  if (wk.tag === 'deload') return ph.sets + '×' + rg + ' · deload ~' + Math.round(wk.pct * 100) + '%';
+  return ph.sets + '×' + rg + ' · RPE ' + ph.rpe;
+}
+function viewPlan() {
+  const sd = S().startDate, cw = curWeek(), root = h('div', {class: 'stack'});
+  root.append(h('div', {class: 'card'}, h('h2', null, CONFIG.totalWeeks + '-week plan'), h('p', {class: 'sm mu'}, 'Starts ' + DOW[dowOf(sd)] + ' ' + sd + ', ends Sat ' + planEnd(sd) + '. One strength session each Wednesday. Tap a week to open it.')));
+  for (const ph of CONFIG.phases) {
+    const grp = h('div', {class: 'card'}, h('div', {class: 'row sp'}, h('h2', {style: 'margin:0'}, ph.name), chip('Wk ' + ph.from + (ph.to > ph.from ? '–' + ph.to : ''), 'ac')), h('p', {class: 'sm mu'}, ph.desc));
+    for (let w = ph.from; w <= ph.to; w++) {
+      const ws = weekStart(sd, w), wk = CONFIG.weeks[w] || {}, logged = state.sessions.some(s => s.week === w);
+      grp.append(h('button', {class: 'wk' + (w === cw ? ' cur' : ''), style: 'margin-top:8px', 'aria-label': 'Week ' + w + ', ' + fmtMD(ws), onclick: () => { ui.week = w; ui.tab = 'today'; render(); window.scrollTo(0, 0); }},
+        h('div', {class: 'row sp'}, h('b', null, 'W' + w + ' · ' + fmtMD(ws) + '–' + fmtMD(addDays(ws, 6))), h('span', {class: 'row'}, w === cw ? chip('now', 'ac') : null, tagChip(wk.tag), logged ? chip('✓ logged') : null)),
+        h('div', {class: 'sm'}, 'Wed: ' + wedSummary(w)), CONFIG.events[w] ? h('div', {class: 'sm mu'}, 'Sat ' + fmtMD(dateInWeek(sd, w, 6)) + ': ' + CONFIG.events[w]) : null));
+    }
+    root.append(grp);
+  }
+  return root;
+}
+
+/* ---------- Log ---------- */
+function viewLog() {
+  const root = h('div', {class: 'stack'});
+  root.append(seg([['sessions', 'Sessions'], ['lifts', 'Lifts'], ['body', 'Body']], ui.logTab, k => { ui.logTab = k; render(); }, 'Log section'));
+  root.append(({sessions: logSessions, lifts: logLifts, body: logBody})[ui.logTab]());
+  return root;
+}
+function logSessions() {
+  const c = h('div', {class: 'stack'});
+  if (!state.sessions.length) return h('div', {class: 'card'}, h('p', {class: 'mu'}, 'No sessions yet. Finish a Wednesday session and it shows up here.'));
+  [...state.sessions].reverse().forEach(s => {
+    const n = s.exercises.filter(e => !e.skipped).length, sets = s.exercises.reduce((a, e) => a + e.sets.length, 0);
+    c.append(h('details', {class: 'card'}, h('summary', {style: 'min-height:44px;cursor:pointer;display:flex;align-items:center;gap:8px;flex-wrap:wrap'}, h('b', null, shortDate(s.date) + ' · Wk ' + s.week), tagChip(s.tag), h('span', {class: 'mu sm'}, n + ' exercises, ' + sets + ' sets, ' + s.mins + ' min')),
+      s.exercises.map(e => h('div', {class: 'sm', style: 'padding:3px 0'}, h('b', null, e.name), e.subbedFrom ? h('span', {class: 'mu'}, ' (instead of ' + (LIB[e.subbedFrom] ? LIB[e.subbedFrom].name : e.subbedFrom) + ')') : '', ': ', e.skipped ? 'skipped' : fmtSets(e.sets), e.sets.length ? h('span', {class: 'mu'}, e.sets[0].rpe && e.block === 'main' ? ' · RPE ' + e.sets.map(x => x.rpe).join('/') : '') : '')),
+      s.note ? h('p', {class: 'sm mu'}, 'Note: ' + s.note) : null,
+      h('button', {class: 'btn s dng', 'aria-label': 'Delete session ' + s.date, onclick: async () => { if (await confirmD('Delete session?', 'Delete the ' + s.date + ' session? This cannot be undone.', 'Delete', 'dng')) { state.sessions = state.sessions.filter(x => x !== s); persist(); render(); } }}, 'Delete')));
+  });
+  return c;
+}
+let chartSpec = null;
+function drawChart(cv, series, opt) {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth || 320, H = cv.clientHeight || 220;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const cs = getComputedStyle(document.documentElement), col = n => cs.getPropertyValue(n).trim();
+  const tx = col('--tx'), mu = col('--mu'), gr = col('--bd');
+  const hasR = series.some(s => s.axis === 'r'), L = 44, R = hasR ? 40 : 12, T = 12, B = 26;
+  const all = series.flatMap(s => s.pts);
+  g.font = '12px ' + cs.getPropertyValue('--font'); g.fillStyle = mu;
+  if (!all.length) { g.textAlign = 'center'; g.fillText('No data yet', W / 2, H / 2); return; }
+  let x0 = Math.min(...all.map(p => p.x)), x1 = Math.max(...all.map(p => p.x)); if (x0 === x1) { x0 -= 3; x1 += 3; }
+  const rng = ax => { const v = series.filter(s => (s.axis || 'l') === ax).flatMap(s => s.pts.map(p => p.y)); if (!v.length) return [0, 1]; let a = Math.min(...v), b = Math.max(...v); if (a === b) { a -= 1; b += 1; } const p = (b - a) * 0.12; return [a - p, b + p]; };
+  const yr = {l: rng('l'), r: rng('r')};
+  const px = x => L + (x - x0) / (x1 - x0) * (W - L - R), py = (y, ax) => { const [a, b] = yr[ax || 'l']; return T + (1 - (y - a) / (b - a)) * (H - T - B); };
+  g.strokeStyle = gr; g.lineWidth = 1; g.textAlign = 'right';
+  for (let i = 0; i <= 4; i++) {
+    const yy = T + i * (H - T - B) / 4; g.beginPath(); g.moveTo(L, yy); g.lineTo(W - R, yy); g.stroke();
+    const f = i2 => { const [a, b] = i2; const v = b - (b - a) * i / 4; return (b - a) < 6 ? v.toFixed(1) : Math.round(v); };
+    g.fillStyle = col(series[0].color); g.textAlign = 'right'; g.fillText(f(yr.l), L - 6, yy + 4);
+    if (hasR) { g.fillStyle = col(series.find(s => s.axis === 'r').color); g.textAlign = 'left'; g.fillText(f(yr.r), W - R + 5, yy + 4); }
+  }
+  g.fillStyle = mu; g.textAlign = 'center';
+  for (let i = 0; i < 4; i++) { const x = x0 + (x1 - x0) * i / 3; g.fillText(fmtMD(numYmd(Math.round(x))), Math.min(W - 24, Math.max(L + 14, px(x))), H - 8); }
+  for (const s of series) {
+    const ax = s.axis || 'l'; g.strokeStyle = col(s.color); g.fillStyle = col(s.color); g.lineWidth = s.w || 2.5; g.setLineDash(s.dash || []);
+    if (s.pts.length > 1 && s.line !== false) { g.beginPath(); s.pts.forEach((p, i) => { i ? g.lineTo(px(p.x), py(p.y, ax)) : g.moveTo(px(p.x), py(p.y, ax)); }); g.stroke(); }
+    g.setLineDash([]); if (s.dots !== false) s.pts.forEach(p => { g.beginPath(); g.arc(px(p.x), py(p.y, ax), s.r || 3.5, 0, 7); g.fill(); });
+  }
+}
+function drawLogChart() { if (chartSpec && document.body.contains(chartSpec.cv)) drawChart(chartSpec.cv, chartSpec.series); }
+window.addEventListener('resize', () => { if (ui.tab === 'log') drawLogChart(); });
+function mkChart(series, label) { const cv = h('canvas', {role: 'img', 'aria-label': label}); chartSpec = {cv, series}; return cv; }
+function legend(items) { return h('div', {class: 'leg'}, items.map(([c, t]) => h('span', null, h('i', {style: 'background:var(' + c + ')'}), t))); }
+function logLifts() {
+  const have = {}; state.sessions.forEach(s => s.exercises.forEach(e => { if (!e.skipped && e.sets.some(x => x.reps > 0 || x.secs > 0) && LIB[e.exId] && !LIB[e.exId].timed) have[e.exId] = (have[e.exId] || 0) + 1; }));
+  const ids = Object.keys(have).sort((a, b) => LIB[a].name < LIB[b].name ? -1 : 1);
+  if (!ids.length) return h('div', {class: 'card'}, h('p', {class: 'mu'}, 'Lift trends appear after your first logged session.'));
+  if (!ui.lift || !have[ui.lift]) ui.lift = ids[0];
+  const pts = [], rows = [];
+  state.sessions.forEach(s => { const e = s.exercises.find(x => x.exId === ui.lift && !x.skipped); if (!e) return; const ok = e.sets.filter(x => x.reps > 0); if (!ok.length) return; const mw = Math.max(...ok.map(x => x.w || 0)); const at = ok.filter(x => (x.w || 0) === mw); pts.push({x: dayNum(s.date), w: mw, r: Math.max(...at.map(x => x.reps))}); rows.push({s, e}); });
+  const ex = LIB[ui.lift];
+  const series = [{color: '--ac', pts: pts.map(p => ({x: p.x, y: p.w})), axis: 'l'}, {color: '--wa', pts: pts.map(p => ({x: p.x, y: p.r})), axis: 'r', dash: [5, 4], w: 2, r: 3}];
+  if (ex.load === 'bw') series.shift();
+  return h('div', {class: 'stack'}, h('div', {class: 'card'}, field('Exercise', h('select', {'aria-label': 'Exercise', onchange: e => { ui.lift = e.target.value; render(); }}, ids.map(id => h('option', {value: id, selected: id === ui.lift}, LIB[id].name)))),
+    h('div', {style: 'height:10px'}), mkChart(series, 'Trend of top weight and best reps for ' + ex.name), legend(ex.load === 'bw' ? [['--wa', 'best reps']] : [['--ac', 'top weight (' + unitW() + ')'], ['--wa', 'best reps at that weight']])),
+    h('div', {class: 'card'}, h('table', null, h('thead', null, h('tr', null, h('th', null, 'Date'), h('th', null, 'Sets'))), h('tbody', null, [...rows].reverse().map(r => h('tr', null, h('td', null, shortDate(r.s.date), r.s.tag !== 'normal' ? ' (' + r.s.tag + ')' : ''), h('td', null, fmtSets(r.e.sets))))))));
+}
+function logBody() {
+  const dv = h('input', {type: 'date', value: localYmd(), 'aria-label': 'Date'}), wv = h('input', {type: 'number', step: '0.1', min: '50', max: '700', inputmode: 'decimal', placeholder: unitW(), 'aria-label': 'Body weight'});
+  const add = () => {
+    const w = parseFloat(wv.value); if (!(w > 0) || !dv.value) { toast('Enter a date and weight'); return; }
+    state.body = state.body.filter(b => b.date !== dv.value); state.body.push({date: dv.value, w}); state.body.sort((a, b) => a.date < b.date ? -1 : 1); persist(); render(); toast('Saved');
+  };
+  const root = h('div', {class: 'stack'}, h('div', {class: 'card'}, h('div', {class: 'fg'}, field('Date', dv), field('Weight (' + unitW() + ')', wv)), h('button', {class: 'btn pri blk', style: 'margin-top:10px', onclick: add}, 'Save weight')));
+  const pts = state.body.map(b => ({x: dayNum(b.date), y: b.w}));
+  if (pts.length) {
+    const tr = ema(pts, 0.25), recent = pts.filter(p => p.x >= pts[pts.length - 1].x - 28), reg = recent.length >= 3 ? linreg(recent) : null;
+    const series = [{color: '--mu', pts, line: false, r: 3}, {color: '--ac', pts: tr, dots: false}];
+    const tgt = pts[0]; series.push({color: '--wa', pts: [{x: tgt.x, y: tgt.y}, {x: Math.max(pts[pts.length - 1].x, tgt.x + 28), y: tgt.y - (Math.max(pts[pts.length - 1].x - tgt.x, 28)) / 7}], dash: [6, 5], dots: false, w: 1.8});
+    const last = pts[pts.length - 1];
+    root.append(h('div', {class: 'card'}, h('p', null, h('b', null, 'Latest: ' + last.y + ' ' + unitW()), ' on ' + shortDate(numYmd(last.x)), reg ? h('span', {class: 'mu'}, ' · trend ' + (reg.slope * 7 >= 0 ? '+' : '') + (reg.slope * 7).toFixed(1) + ' ' + unitW() + '/wk over the last 4 weeks (target −1.0)') : h('span', {class: 'mu'}, ' · add 3+ entries for a trend rate')),
+      mkChart(series, 'Body weight over time with trend line'), legend([['--mu', 'entries'], ['--ac', 'smoothed trend'], ['--wa', '−1 ' + unitW() + '/wk from first entry']])));
+    root.append(h('div', {class: 'card'}, h('table', null, h('tbody', null, [...state.body].reverse().slice(0, 30).map(b => h('tr', null, h('td', null, b.date), h('td', {class: 'n'}, b.w + ' ' + unitW()), h('td', {class: 'n'}, h('button', {class: 'btn s ghost', 'aria-label': 'Delete entry ' + b.date, onclick: () => { state.body = state.body.filter(x => x !== b); persist(); render(); }}, '✕'))))))));
+  } else root.append(h('div', {class: 'card'}, h('p', {class: 'mu'}, 'No entries yet.')));
+  return root;
+}
+/* ---------- Settings ---------- */
+function viewSettings() {
+  const st = S(), root = h('div', {class: 'stack'});
+  const save = () => { persist(); render(); };
+  const stopsIn = h('input', {type: 'text', value: st.stops.join(', '), inputmode: 'decimal', 'aria-label': 'Dumbbell stops per hand'});
+  const kbIn = h('input', {type: 'text', value: st.kbStops.join(', '), inputmode: 'decimal', placeholder: 'blank = same as above', 'aria-label': 'Kettlebell-style single dumbbell stops'});
+  const parse = v => v.split(/[,\s]+/).map(Number).filter(x => x > 0 && isFinite(x));
+  root.append(h('div', {class: 'card'}, h('h2', null, 'Dumbbells'), field('Stops per hand (' + unitW() + '), comma separated', stopsIn),
+    h('div', {style: 'height:8px'}), field('Single dumbbell for swings and goblets (optional)', kbIn), h('p', {class: 'xs mu'}, 'Leave blank to use the stops above. Add a heavier option here if you hold two dumbbells together or own a kettlebell.'),
+    h('div', {class: 'row'}, h('button', {class: 'btn pri grow', onclick: () => { const a = parse(stopsIn.value); if (!a.length) { toast('Enter at least one weight'); return; } st.stops = [...new Set(a)].sort((x, y) => x - y); st.kbStops = [...new Set(parse(kbIn.value))].sort((x, y) => x - y); save(); toast('Saved'); }}, 'Save stops'), h('button', {class: 'btn ghost', onclick: () => { st.stops = DEFAULT_SETTINGS.stops.slice(); st.kbStops = []; save(); }}, 'Defaults'))));
+  const tog = (label, key, help) => h('label', {class: 'row sp', style: 'min-height:52px;padding:4px 0'}, h('span', null, label, help ? h('div', {class: 'xs mu'}, help) : null), h('input', {type: 'checkbox', checked: !!st[key], style: 'width:28px;height:28px;accent-color:var(--ac)', onchange: e => { st[key] = e.target.checked; save(); }}));
+  root.append(h('div', {class: 'card'}, h('h2', null, 'Equipment'), tog('I have a bench or sturdy step', 'hasBench', 'Unlocks split squats, step-ups, hip thrusts.'), tog('I have a resistance band', 'hasBand', 'Unlocks monster walks.')));
+  const sdIn = h('input', {type: 'date', value: st.startDate, 'aria-label': 'Plan start date'});
+  root.append(h('div', {class: 'card'}, h('h2', null, 'Plan'), field('Start date', sdIn), h('p', {class: 'xs mu'}, 'Currently ' + DOW[dowOf(st.startDate)] + '; plan ends Sat ' + planEnd(st.startDate) + '. Weeks run 7 days from the start date. A Wednesday start matches the default week.'),
+    h('button', {class: 'btn s', onclick: () => { if (!sdIn.value) return; st.startDate = sdIn.value; ui.week = null; save(); toast('Start date updated'); }}, 'Update start date')));
+  root.append(h('div', {class: 'card'}, h('h2', null, 'Units and timers'), field('Units', seg([['imperial', 'lb'], ['metric', 'kg']], st.units, k => { st.units = k; save(); toast(k === 'metric' ? 'Labels now kg. Existing weights are not converted.' : 'Labels now lb'); }, 'Units')),
+    h('div', {style: 'height:10px'}), field('Rest between sets (s)', stepper(st.restSec, 20, 300, 15, v => { st.restSec = v; persist(); }, 'rest seconds')), h('div', {style: 'height:10px'}),
+    field('Rest between circuit exercises (s)', stepper(st.circuitRestSec, 0, 120, 5, v => { st.circuitRestSec = v; persist(); }, 'circuit rest seconds')), h('div', {style: 'height:10px'}),
+    field('Hold timers', seg([['down', 'Count down'], ['up', 'Count up']], st.holdMode, k => { st.holdMode = k; save(); }, 'Hold timer mode')), h('div', {style: 'height:6px'}),
+    tog('Sound (beeps)', 'sound'), tog('Vibration', 'vibrate'), tog('Keep screen awake in a session', 'wakeLock'), tog('Auto-advance warm-up timers', 'autoWarm')));
+  root.append(h('div', {class: 'card'}, h('h2', null, 'Theme'), seg([['dark', 'Dark'], ['light', 'Light'], ['system', 'System']], st.theme, k => { st.theme = k; save(); }, 'Theme')));
+  const ta = h('textarea', {'aria-label': 'Backup JSON', spellcheck: 'false', placeholder: 'Paste a backup here to import'});
+  const file = h('input', {type: 'file', accept: '.json,application/json', 'aria-label': 'Import file', onchange: e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { ta.value = String(r.result); toast('File loaded. Tap Import.'); }; r.readAsText(f); }});
+  root.append(h('div', {class: 'card'}, h('h2', null, 'Backup'), h('p', {class: 'xs mu'}, Store.ok ? 'Data is saved in this browser.' : 'Browser storage is unavailable; data lives in memory only. Export before closing.'),
+    h('div', {class: 'row'}, h('button', {class: 'btn grow', onclick: () => { ta.value = exportJSON(); ta.select(); }}, 'Show export'), h('button', {class: 'btn grow', onclick: () => {
+      try { const j = exportJSON(), a = h('a', {href: URL.createObjectURL(new Blob([j], {type: 'application/json'})), download: 'run-strength-backup-' + localYmd() + '.json'}); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); toast('Download started'); } catch (e) { ta.value = exportJSON(); toast('Copy the text below'); } }}, 'Download')),
+    h('div', {style: 'height:8px'}), ta, h('div', {style: 'height:8px'}), file, h('div', {class: 'row', style: 'margin-top:8px'},
+      h('button', {class: 'btn grow', onclick: async () => { try { await navigator.clipboard.writeText(ta.value || exportJSON()); toast('Copied'); } catch (e) { ta.value = ta.value || exportJSON(); ta.select(); toast('Select and copy the text'); } }}, 'Copy'),
+      h('button', {class: 'btn pri grow', onclick: async () => { if (!ta.value.trim()) { toast('Paste a backup first'); return; } if (!(await confirmD('Import backup?', 'This replaces all current data in the app.', 'Import'))) return; try { importJSON(ta.value); ui.week = null; render(); toast('Imported'); } catch (e) { toast(e.message); } }}, 'Import'))));
+  root.append(h('div', {class: 'card'}, h('h2', null, 'Reset'), h('p', {class: 'sm mu'}, 'Erases sessions, body weights and settings on this device.'), h('button', {class: 'btn dng', onclick: async () => { if (await confirmD('Erase everything?', 'All data in this app will be deleted. Export a backup first if unsure.', 'Erase', 'dng')) { Store.clear(); state = normalize(null); ui.week = null; hold = null; lockOff(); render(); toast('Reset'); } }}, 'Reset all data')));
+  return root;
+}
+
+/* ---------- init ---------- */
+window.RS = {state: () => state, exportJSON, importJSON, ui, render, startSession, logic: globalThis.RS_LOGIC, goStep, saveSession};
+try { if (window.matchMedia) window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (S().theme === 'system') applyTheme(); }); } catch (e) {}
+if (state.current) { lockOn(); }
+render();
+}
+</script>
+</body>
+</html>
